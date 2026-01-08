@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home · QMK Starter{% endblock %}
+
+{% block content %}
+  <div class="text-center mb-4">
+    <h1 class="mb-3">Welcome to QMK Starter</h1>
+    <p class="lead">
+      A gentle nudge into the world where your keyboard is programmable,
+      not just “RGB and vibes”.
+    </p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">Why QMK?</h2>
+          <ul class="mb-0">
+            <li>Full control over every key and layer.</li>
+            <li>Write macros in C instead of wrestling with vendor software.</li>
+            <li>Open-source and developer-friendly codebase.</li>
+            <li>Huge community, tons of example keymaps to learn from.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5">Brands with QMK-friendly boards</h2>
+          <p class="mb-2 small text-muted">
+            Always double-check per model, but these names show up a lot:
+          </p>
+          <ul class="mb-0">
+            <li>Keychron (Q-series, V-series, some Pro models)</li>
+            <li>Glorious GMMK (especially GMMK Pro / 2)</li>
+            <li>Drop CTRL / ALT / SHIFT</li>
+            <li>KBDFans &amp; KBD-series DIY kits</li>
+            <li>CannonKeys, Keebio, and many custom PCB makers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="mt-4">
+    <h2 class="h5">Start exploring</h2>
+    <ul>
+      <li><a href="https://qmk.fm" target="_blank" rel="noreferrer">QMK Firmware homepage</a></li>
+      <li><a href="https://docs.qmk.fm/" target="_blank" rel="noreferrer">QMK Documentation</a></li>
+      <li><a href="https://config.qmk.fm" target="_blank" rel="noreferrer">QMK Configurator (web keymap builder)</a></li>
+      <li><a href="https://www.caniusevia.com/" target="_blank" rel="noreferrer">VIA compatible boards</a></li>
+    </ul>
+  </section>
+{% endblock %}

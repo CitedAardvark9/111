@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Contact · QMK Starter{% endblock %}
+
+{% block content %}
+  <h1>Contact</h1>
+  <p class="mb-4">
+    This is a demo page – nothing actually sends anywhere – but it shows how a
+    simple Flask + HTML form could look.
+  </p>
+
+  <form class="row g-3">
+    <div class="col-md-6">
+      <label for="name" class="form-label">Name</label>
+      <input id="name" type="text" class="form-control" placeholder="Your name" />
+    </div>
+
+    <div class="col-md-6">
+      <label for="email" class="form-label">Email</label>
+      <input id="email" type="email" class="form-control" placeholder="you@example.com" />
+    </div>
+
+    <div class="col-12">
+      <label for="message" class="form-label">Message</label>
+      <textarea id="message" class="form-control" rows="4"
+        placeholder="Tell me about your dream QMK layout…"></textarea>
+    </div>
+
+    <div class="col-12">
+      <button type="submit" class="btn btn-primary" disabled>
+        Send (demo only)
+      </button>
+    </div>
+  </form>
+
+  <p class="mt-4 small text-muted">
+    For real questions about QMK, the
+    <a href="https://docs.qmk.fm/#/support" target="_blank" rel="noreferrer">
+      official support channels
+    </a>
+    and Discord are your best bet.
+  </p>
+{% endblock %}

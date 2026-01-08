@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Macros · QMK Starter{% endblock %}
+
+{% block content %}
+  <h1 class="mb-3">QMK Macro Examples</h1>
+
+  <p class="lead">
+    A taste of what’s possible when your keyboard speaks C instead of “whatever
+    proprietary RGB driver wants today.”
+  </p>
+
+  <hr>
+
+  <!-- Macro 1 -->
+  <section class="mb-4">
+    <h3 class="h5">1. Git Commit Rocket Launcher</h3>
+    <p class="small text-muted">
+      One tap → save all, add all, commit with a timestamp, and push.
+    </p>
+
+<pre class="bg-dark text-light p-3 rounded">
+<code>
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case GIT_MAGIC:
+            if (record->event.pressed) {
+                SEND_STRING("git add . && git commit -m \"Update\" && git push" SS_TAP(X_ENTER));
+            }
+            return false;
+    }
+    return true;
+}
+</code>
+</pre>
+  </section>
+
+  <!-- Macro 2 -->
+  <section class="mb-4">
+    <h3 class="h5">2. Panic Button (Close Apps & Silence)</h3>
+    <p class="small text-muted">
+      For when coworkers approach and you need your browser to forget *everything*.
+    </p>
+
+<pre class="bg-dark text-light p-3 rounded">
+<code>
+case PANIC:
+    if (record->event.pressed) {
+        SEND_STRING(SS_LGUI("w") SS_LCTRL("w") SS_LALT("tab"));
+    }
+    break;
+</code>
+</pre>
+  </section>
+
+  <!-- Macro 3 -->
+  <section class="mb-4">
+    <h3 class="h5">3. Code Snippet Inserter</h3>
+    <p class="small text-muted">
+      Type boilerplate you keep re-writing (Python fans, this one's for you)
+    </p>
+
+<pre class="bg-dark text-light p-3 rounded">
+<code>
+case SNIPPET:
+    if (record->event.pressed) {
+        SEND_STRING("def function():" SS_TAP(X_ENTER) "    pass");
+    }
+    break;
+</code>
+</pre>
+  </section>
+
+  <!-- Macro 4 -->
+  <section>
+    <h3 class="h5">4. Dad Mode Toggle</h3>
+    <p class="small text-muted">
+      Jokes included at no additional charge.
+    </p>
+
+<pre class="bg-dark text-light p-3 rounded">
+<code>
+case DAD_MODE:
+    if (record->event.pressed) {
+        SEND_STRING("I'm not lazy, I'm energy efficient!" SS_TAP(X_ENTER));
+    }
+    break;
+</code>
+</pre>
+  </section>
+
+  <hr class="mt-4">
+
+  <p class="small text-muted">
+    Want to write your own?
+    Check out the full reference at
+    <a href="https://docs.qmk.fm/#/feature_macros" target="_blank" rel="noreferrer">
+      QMK Macros Documentation
+    </a>.
+  </p>
+
+{% endblock %}

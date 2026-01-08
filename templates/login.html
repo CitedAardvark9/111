@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login · QMK Starter{% endblock %}
+
+{% block content %}
+  <h1>Login</h1>
+  <p class="mb-4">
+    Lightweight demo login form. In a real app you’d add proper authentication,
+    im storing your passwords in plain text!
+  </p>
+
+  <form class="col-md-6 col-lg-4">
+    <div class="mb-3">
+      <label for="username" class="form-label">Username</label>
+      <input id="username" type="text" class="form-control" placeholder="qmk_fan" />
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input id="password" type="password" class="form-control" placeholder="●●●●●●●●" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled>
+      Login (demo only)
+    </button>
+  </form>
+
+  <p class="mt-4 small text-muted">
+    Want something to actually log into?
+    as a personal project im building a tiny Flask app that reads your favorite keymaps from a database and
+    shows them per keyboard. QMK + Flask is a pretty powerful combo.
+  </p>
+{% endblock %}
